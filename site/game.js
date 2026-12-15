@@ -133,7 +133,7 @@ function display(edit = false) {
   );
   resize();
   count();
-  statusText("Private · Saved on this computer only.");
+  statusText("Local draft · Use Publish site to share saved changes.");
 }
 function lock(value) {
   busy = value;
@@ -240,7 +240,7 @@ async function save(remove = false) {
     if (!r.ok) throw Error();
     review = (await r.json())[id];
     display(remove);
-    statusText(remove ? "Review removed." : "Saved on this computer.");
+    statusText(remove ? "Review removed." : "Saved locally. Click Publish site to share changes.");
     scrollTo({ top: 0, behavior: "instant" });
   } catch {
     statusText(

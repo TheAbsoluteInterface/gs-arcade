@@ -59,52 +59,24 @@ function active() {
 }
 addEventListener("scroll", active, { passive: true });
 active();
-const projects = [
-  [
-    "Mouse Friends",
-    "mouse",
-    "mouse-friends",
-    ["Rust", "KDE Plasma"],
-    "Tiny pets that orbit your cursor or curl up when you stop moving.",
-  ],
-  [
-    "Ruby Notes",
-    "ruby",
-    "rubyai-performance-notes",
-    ["Rust", "Linux"],
-    "A native Markdown notebook with linked notes, a graph, and a canvas.",
-  ],
-  [
-    "Wordwheel",
-    "wheel",
-    "wordwheel",
-    ["JavaScript", "Web"],
-    "An EPUB reader that spins a book past you one word at a time.",
-  ],
-  [
-    "Freehand Hyperneuralese",
-    "globe",
-    "freehand-hyperneuralese",
-    ["Python", "Bash"],
-    "A terminal launcher with an animated dot-art globe.",
-  ],
-  [
-    "RubyAI Synchrony",
-    "sync",
-    "rubyai-synchrony",
-    ["Rust", "Markdown"],
-    "A local writing workspace with an inbox for human review.",
-  ],
-];
-$(".projects").innerHTML = projects
-  .map(
-    ([name, img, slug, tags, summary]) =>
-      `<a class="card" ${external} href="https://theabsoluteinterface.github.io/${slug}/"><img src="art/${img}.png" alt=""><div class="info"><h3>${name}${icon("out")}</h3><p>${summary}</p><div>${tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div></div></a>`,
-  )
-  .join("");
+function showProjects(projects) {
+  $(".projects").innerHTML = projects
+    .map(({ name, image, url, tags, summary }) => {
+      if (!/^https?:\/\//i.test(url)) return "";
+      return `<a class="card" ${external} href="${esc(url)}"><img src="${esc(image)}" alt=""><div class="info"><h3>${esc(name)}${icon("out")}</h3><p>${esc(summary)}</p><div>${tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div></div></a>`;
+    })
+    .join("");
+}
+get("projects", []).then(showProjects);
+function displayEmail(email) {
+  const link = $("#footerEmail");
+  link.hidden = !email;
+  link.textContent = email;
+  link.href = "mailto:" + encodeURIComponent(email).replace("%40", "@");
+}
+get("contact", "").then(displayEmail);
 let games = [],
   reviews = {},
-  editable = false,
   limit = 12;
 const num = (n) => n.toLocaleString("en-US", { maximumFractionDigits: 1 });
 const hours = (g) =>
@@ -143,7 +115,7 @@ function render() {
     .slice(0, limit)
     .map(
       (g) =>
-        `<a class="card" href="game.html?id=${g.id}" data-game="${g.id}">${cover(g)}<span class="info"><b>${esc(g.name)}</b><strong class="hours">${hours(g)}</strong><span class="sub">PLAYTIME${g.kind === "game" ? "" : ` · ${esc(g.kind)}`}</span></span><small>${reviews[g.id] ? "★ ".repeat(stars(g)) + " Read review" : editable ? "Write review +" : "Details →"}</small></a>`,
+        `<a class="card" href="game.html?id=${g.id}" data-game="${g.id}">${cover(g)}<span class="info"><b>${esc(g.name)}</b><strong class="hours">${hours(g)}</strong><span class="sub">PLAYTIME${g.kind === "game" ? "" : ` · ${esc(g.kind)}`}</span></span><small>${reviews[g.id] ? "★ ".repeat(stars(g)) + " Read review" : "Game details →"}</small></a>`,
     )
     .join("");
   $("#count").textContent = found.length
@@ -186,10 +158,9 @@ async function get(name, fallback) {
 }
 (async () => {
   try {
-    [games, reviews, editable] = await Promise.all([
+    [games, reviews] = await Promise.all([
       get("library", []),
       get("reviews", {}),
-      get("editor", false),
     ]);
     $("#stats").textContent =
       `${games.length} titles · ${num(Math.round(games.reduce((s, g) => s + g.minutes, 0) / 60))} hours`;
@@ -200,7 +171,7 @@ async function get(name, fallback) {
       );
   } catch {
     $("#count").textContent =
-      "Could not load the library. Start the local server and reload.";
+      "Could not load the library. Try refreshing the page.";
   }
 })();
 $(".badge").onclick = async () => {
@@ -210,32 +181,10 @@ $(".badge").onclick = async () => {
   <div>${["Rust", "JavaScript", "Python", "Linux"].map((t) => `<span class="tag">${t}</span>`).join("")}</div>
   <a class="btn hot" id="emailLink" ${email ? "" : "hidden"} href="mailto:${encodeURIComponent(email).replace("%40", "@")}">${esc(email)}</a>
   <div class="links"><a href="https://github.com/TheAbsoluteInterface" class="btn" ${external}>${icon("gh")} GitHub ${icon("out")}</a><button id="work" class="text">View projects ↓</button></div>
-  ${editable ? `<details><summary>Set contact email</summary><form id="contactForm"><label for="email">Email to show on this profile</label><input type="email" id="email" maxlength="254" value="${esc(email)}"><button class="btn hot">Save contact</button><small role="status" id="message">Local only. Leave blank to remove.</small></form></details>` : ""}</div>`);
+  <div id="localContact"></div></div>`);
   $("#work").onclick = () => {
     dialog.close();
     location.hash = "projects";
   };
-  if (editable)
-    $("#contactForm").onsubmit = async (e) => {
-      e.preventDefault();
-      const value = $("#email").value.trim();
-      try {
-        const res = await fetch("contact.json", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(value),
-        });
-        if (!res.ok) throw Error();
-        $("#emailLink").hidden = !value;
-        $("#emailLink").textContent = value;
-        $("#emailLink").href =
-          "mailto:" + encodeURIComponent(value).replace("%40", "@");
-        $("#message").textContent = value
-          ? "Contact saved locally."
-          : "Email removed.";
-      } catch {
-        $("#message").textContent =
-          "Could not save. Check the address and the local server.";
-      }
-    };
+  document.dispatchEvent(new CustomEvent("contact-open", { detail: email }));
 };

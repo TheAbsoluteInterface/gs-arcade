@@ -1,0 +1,78 @@
+.owner {
+  padding: 10px 6%;
+  background: var(--panel);
+  border-bottom: 1px solid var(--edge);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.owner span {
+  margin-right: auto;
+  color: var(--muted);
+}
+#publish,
+#manage {
+  font-size: 12px;
+  padding: 6px 10px;
+}
+#publishStatus,
+#projectStatus {
+  color: var(--accent);
+}
+#publish:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.ownerForm label {
+  display: block;
+}
+.ownerForm textarea,
+.ownerForm select {
+  width: 100%;
+  display: block;
+  margin-top: 10px;
+}
+.ownerForm h2 {
+  margin-bottom: 20px;
+}
+.projectRow {
+  padding: 14px 0;
+  display: flex;
+  gap: 14px;
+  border-top: 1px solid var(--edge);
+  align-items: center;
+}
+.projectRow span {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.projectRow button {
+  color: var(--accent);
+  font-size: 12px;
+}
+.projectRow [data-remove] {
+  color: var(--fire);
+}
+#projectStatus {
+  margin-bottom: 16px;
+}
+.ownerForm input[type="file"] {
+  font-size: 12px;
+}
+@media (max-width: 560px) {
+  .owner {
+    gap: 8px;
+    font-size: 11px;
+    padding: 10px 4%;
+  }
+  .ownerForm {
+    padding: 16px;
+  }
+  .projectRow {
+    font-size: 12px;
+    gap: 8px;
+  }
+}

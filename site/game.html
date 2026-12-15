@@ -16,6 +16,10 @@
     />
     <link rel="stylesheet" href="style.css" />
     <script defer src="game.js"></script>
+    <!-- local:start -->
+    <link rel="stylesheet" href="owner.css" />
+    <script defer src="publish.js"></script>
+    <!-- local:end -->
   </head>
   <body id="journal">
     <header>
@@ -38,10 +42,13 @@
         <div class="row">
           <h2>My review</h2>
           <div id="ratingView"></div>
-          <button class="btn" id="edit" hidden>Edit review</button>
+          <!-- local:start --><button class="btn" id="edit" hidden>
+            Edit review</button
+          ><!-- local:end -->
         </div>
         <article id="story"></article>
       </section>
+      <!-- local:start -->
       <section id="writer" hidden>
         <div class="row">
           <h2>My review</h2>
@@ -76,6 +83,7 @@
           ><button class="btn hot" id="save">Save review</button>
         </div>
       </section>
+      <!-- local:end -->
       <p id="status" role="status"></p>
     </main>
   </body>

@@ -5,3 +5,5 @@ site/reviews.json*
 site/contact.json
 titles.local.json
 site/media/
+site/projects.json*
+site/banners/

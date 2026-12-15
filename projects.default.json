@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Mouse Friends",
+    "image": "art/mouse.png",
+    "url": "https://theabsoluteinterface.github.io/mouse-friends/",
+    "tags": [
+      "Rust",
+      "KDE Plasma"
+    ],
+    "summary": "Tiny pets that orbit your cursor or curl up when you stop moving."
+  },
+  {
+    "name": "Ruby Notes",
+    "image": "art/ruby.png",
+    "url": "https://theabsoluteinterface.github.io/rubyai-performance-notes/",
+    "tags": [
+      "Rust",
+      "Linux"
+    ],
+    "summary": "A native Markdown notebook with linked notes, a graph, and a canvas."
+  },
+  {
+    "name": "Wordwheel",
+    "image": "art/wheel.png",
+    "url": "https://theabsoluteinterface.github.io/wordwheel/",
+    "tags": [
+      "JavaScript",
+      "Web"
+    ],
+    "summary": "An EPUB reader that spins a book past you one word at a time."
+  },
+  {
+    "name": "Freehand Hyperneuralese",
+    "image": "art/globe.png",
+    "url": "https://theabsoluteinterface.github.io/freehand-hyperneuralese/",
+    "tags": [
+      "Python",
+      "Bash"
+    ],
+    "summary": "A terminal launcher with an animated dot-art globe."
+  },
+  {
+    "name": "RubyAI Synchrony",
+    "image": "art/sync.png",
+    "url": "https://theabsoluteinterface.github.io/rubyai-synchrony/",
+    "tags": [
+      "Rust",
+      "Markdown"
+    ],
+    "summary": "A local writing workspace with an inbox for human review."
+  }
+]

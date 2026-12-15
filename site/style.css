@@ -1023,3 +1023,6 @@ figcaption {
   }
 }
 #ratingView {letter-spacing: 0.18em;}
+#footerEmail{color:var(--accent);overflow-wrap:anywhere;max-width:100%}
+.projects h3{min-width:0}.projects p,.tag{overflow-wrap:anywhere;max-width:100%}
+.projects .card img[src^="banners/"]{image-rendering:auto}
