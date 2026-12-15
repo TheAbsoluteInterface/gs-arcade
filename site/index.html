@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>G’s Arcade — Projects & Steam Library</title>
+    <meta
+      name="description"
+      content="G’s playground of open-source apps, websites, and games I keep coming back to."
+    />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="art/logo.png" />
+    <link
+      rel="preload"
+      href="fonts/jersey.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body id="home">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      style="display: none"
+      aria-hidden="true"
+    >
+      <symbol id="gh" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.03 1.77 2.72 1.26 3.38.97.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11.05 11.05 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07.75.81 1.19 1.84 1.19 3.11 0 4.45-2.72 5.43-5.3 5.72.41.36.78 1.07.78 2.16v3.16c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"
+        />
+      </symbol>
+      <symbol id="out" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M6 6h12v12" />
+      </symbol>
+      <symbol id="pad" viewBox="0 0 24 24">
+        <path
+          d="M7 5h10c3 0 4 3 5 11 0 4-3 4-5 1l-1-2H8l-1 2c-2 3-5 3-5-1C3 8 4 5 7 5Z M6 10h4M8 8v4m7-1h.1M18 9h.1"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <a href="#home" class="logo"
+          ><img src="art/logo.png" alt="" />G’s Arcade</a
+        >
+        <nav>
+          <a href="#home" class="current">Home</a
+          ><a href="#projects">Projects</a><a href="#steam">Steam Library</a>
+        </nav>
+        <div class="actions">
+          <button
+            id="theme"
+            aria-label="Switch to night mode"
+            title="Toggle theme"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M20 14a9 9 0 0 1-10-10A9 9 0 1 0 20 14Z" />
+            </svg></button
+          ><a
+            class="btn github"
+            href="https://github.com/TheAbsoluteInterface"
+            target="_blank"
+            rel="noopener"
+            ><svg><use href="#gh" /></svg>GitHub<svg><use href="#out" /></svg
+          ></a>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap stage">
+          <div class="intro">
+            <button class="badge" title="Work with me" aria-haspopup="dialog">
+              <i></i> Open to work <svg><use href="#out" /></svg>
+            </button>
+            <h1>Hey, I’m <em>G!</em></h1>
+            <p>
+              I make playful websites, Linux apps, and tiny desktop companions.
+              I’ve also spent <strong>2,000+ hours</strong> in Europa
+              Universalis IV.
+            </p>
+            <div class="links">
+              <a class="btn blue" href="#projects"
+                >My projects<svg viewBox="0 0 24 24">
+                  <path d="M12 4v16m-7-7 7 7 7-7" /></svg
+              ></a>
+              <a class="btn" href="#steam"
+                ><svg><use href="#pad" /></svg>Steam Library</a
+              >
+            </div>
+          </div>
+          <div class="scene">
+            <img class="grass" src="art/grass.png" alt="" /><button
+              id="cat"
+              aria-label="Pet the cat"
+            >
+              <img
+                src="art/cat.png"
+                alt="A pixel cat coding in purple headphones"
+              />
+            </button>
+            <img class="heart" src="art/heart.png" alt="" /><img
+              class="spark one"
+              src="art/star.png"
+              alt=""
+            /><img class="spark two" src="art/star.png" alt="" /><img
+              class="spark three"
+              src="art/star.png"
+              alt=""
+            /><span id="meow" role="status"></span>
+          </div>
+        </div>
+      </section>
+      <section class="wrap shelf" id="projects">
+        <div class="row">
+          <h2>
+            <svg class="folder" viewBox="0 0 20 17" aria-hidden="true">
+              <path fill="#ef9622" d="M1 15V2h7l2 2h8v11Z" />
+              <path fill="#ffcf44" d="M1 15 3 6h16l-2 9Z" />
+              <path stroke="#fff0a5" d="M4 8h13" /></svg
+            >Featured projects
+          </h2>
+          <button class="text" id="more" aria-expanded="false">
+            View all 5 <span>→</span>
+          </button>
+        </div>
+        <div class="projects grid"></div>
+      </section>
+      <section class="wrap shelf" id="steam">
+        <div class="row">
+          <h2>
+            <svg class="controller"><use href="#pad" /></svg>Steam Library
+          </h2>
+          <span id="stats"></span>
+        </div>
+        <div class="filters">
+          <input
+            type="search"
+            aria-label="Search Steam library"
+            id="search"
+            placeholder="Search by title…"
+          /><select id="filter" aria-label="Show titles">
+            <option value="all">All titles</option>
+            <option value="review">Reviewed</option>
+            <option value="game">Games only</option>
+            <option value="unplayed">Unplayed</option>
+            <option value="application">Software</option></select
+          ><select id="sort" aria-label="Sort library">
+            <option value="hours">Most played</option>
+            <option value="az">Title A–Z</option>
+            <option value="stars">Highest rated</option>
+          </select>
+        </div>
+        <div class="games grid"></div>
+        <div class="paging">
+          <span id="count" role="status"></span
+          ><button class="btn" id="next">Load more ↓</button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap row">
+        <span>Made by G <img src="art/heart.png" alt="with love" /></span
+        ><a
+          href="https://github.com/TheAbsoluteInterface"
+          target="_blank"
+          rel="noopener"
+          >@TheAbsoluteInterface ↗</a
+        ><a href="#home">Back to top ↑</a>
+      </div>
+    </footer>
+    <dialog aria-labelledby="title">
+      <button id="close" aria-label="Close">×</button>
+      <div id="inside"></div>
+    </dialog>
+  </body>
+</html>
