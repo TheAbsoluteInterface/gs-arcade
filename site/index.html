@@ -10,10 +10,10 @@
     />
     <meta name="robots" content="noindex,nofollow" />
     <meta name="referrer" content="no-referrer" />
-    <link rel="icon" href="art/logo.png" />
+    <link rel="icon" href="art/logo.png?v=2" />
     <link
       rel="preload"
-      href="fonts/jersey.ttf"
+      href="fonts/Monocraft.ttf"
       as="font"
       type="font/ttf"
       crossorigin
@@ -46,7 +46,7 @@
     <header>
       <div class="wrap bar">
         <a href="#home" class="logo"
-          ><img src="art/logo.png" alt="" />G’s Arcade</a
+          ><img src="art/logo.png?v=2" alt="" />G’s Arcade</a
         >
         <nav>
           <a href="#home" class="current">Home</a
@@ -85,7 +85,7 @@
               Universalis IV.
             </p>
             <div class="links">
-              <a class="btn blue" href="#projects"
+              <a class="btn hot" href="#projects"
                 >My projects<svg viewBox="0 0 24 24">
                   <path d="M12 4v16m-7-7 7 7 7-7" /></svg
               ></a>
@@ -94,26 +94,11 @@
               >
             </div>
           </div>
-          <div class="scene">
-            <img class="grass" src="art/grass.png" alt="" /><button
-              id="cat"
-              aria-label="Pet the cat"
-            >
-              <img
-                src="art/cat.png"
-                alt="A pixel cat coding in purple headphones"
-              />
-            </button>
-            <img class="heart" src="art/heart.png" alt="" /><img
-              class="spark one"
-              src="art/star.png"
-              alt=""
-            /><img class="spark two" src="art/star.png" alt="" /><img
-              class="spark three"
-              src="art/star.png"
-              alt=""
-            /><span id="meow" role="status"></span>
-          </div>
+          <button
+            id="lamp"
+            aria-label="Flash the lamp"
+            title="Flash the lamp"
+          ></button>
         </div>
       </section>
       <section class="wrap shelf" id="projects">
@@ -123,11 +108,8 @@
               <path fill="#ef9622" d="M1 15V2h7l2 2h8v11Z" />
               <path fill="#ffcf44" d="M1 15 3 6h16l-2 9Z" />
               <path stroke="#fff0a5" d="M4 8h13" /></svg
-            >Featured projects
+            >Projects
           </h2>
-          <button class="text" id="more" aria-expanded="false">
-            View all 5 <span>→</span>
-          </button>
         </div>
         <div class="projects grid"></div>
       </section>

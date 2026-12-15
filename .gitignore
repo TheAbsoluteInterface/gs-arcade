@@ -4,3 +4,4 @@ site/library.json
 site/reviews.json*
 site/contact.json
 titles.local.json
+site/media/
